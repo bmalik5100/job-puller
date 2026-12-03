@@ -16,10 +16,8 @@ QUERIES = [
 ]
 
 # Docs: https://www.openwebninja.com/documentation#jsearch
-# Query cap = 200/mo. 3 queries twice a day for 31 days = 186, 14 below cap
-# 5 queries once a day = 155
-
-# TODO - Filter out duplicates from similar queries
+# Free tier query cap = 200/mo. 3 queries twice a day for 31 days = 186, 14 below cap
+# 5 queries once a day for 31 days = 155
 
 class JobPuller:
     """ Pulls job results from OpenWebNinja JSearch API """
@@ -98,21 +96,26 @@ class JobPuller:
 
     def build_html_report(self):
         """ Converts job dataframe into html table """
+        # grab css data
+        with open("jobs.css", "r", encoding="utf-8") as css:
+            css_data = css.read()
+
         html_data = f"""
         <html>
         <head>
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/stylesheet@0.9.1/coverage/lcov-report/base.min.css">
         <link rel="stylesheet" href="https://cdn.datatables.net/3.1.6/css/dataTables.dataTables.min.css">
-        <link rel="stylesheet" href="jobs.css">
+        <style>{css_data}</style>
         <title>Job Search Results</title>
         </head>
         <body>
-        <h2>Job Search Results</h2>
+        <h2 style="text-align: center;">Job Search Results for {datetime.now().strftime("%A, %B %d, %Y at %I:%M %p")}</h2>
         {self.jobs.to_html(index_names=False, index=False, escape=False)}
         </body>
         </html>
         """
-        with open("~/Downloads/jobs.html", "w", encoding="utf-8") as html:
+        # Write to file
+        with open("./jobs.html", "w", encoding="utf-8") as html:
             html.write(html_data)
 
 
