@@ -7,7 +7,7 @@ import requests
 import pandas as pd
 
 API_KEY = os.getenv("OPENWEBNINJA_API_KEY")
-QUERIES = [
+QUERIES = [ # Add jobs here
     "junior vulnerability analyst jobs",
     "junior Security Posture Analyst jobs",
     "Associate Patch Management Analyst jobs",
@@ -92,7 +92,7 @@ class JobPuller:
                     {data["job_description"].replace("\n", "<br>")}
                     </div>"""
             })
-        jobs = filter(lambda j: not j["Position"].lower().contains("train"), jobs)
+        jobs = filter(lambda j: "train" not in j["Position"].lower(), jobs)
         self.jobs = pd.concat([self.jobs, pd.DataFrame(jobs)], ignore_index=True)
 
     def build_html_report(self):
