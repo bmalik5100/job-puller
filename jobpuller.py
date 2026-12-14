@@ -9,10 +9,10 @@ import pandas as pd
 API_KEY = os.getenv("OPENWEBNINJA_API_KEY")
 QUERIES = [
     "junior vulnerability analyst jobs",
-    "associate vulnerability analyst jobs",
-    "Associate Patch Management Analyst",
-    # "Junior Application Security Analyst",
-    "Vulnerability Assessment Analyst"
+    "junior Security Posture Analyst jobs",
+    "Associate Patch Management Analyst jobs",
+    "Junior remediation engineer",
+    "junior Vulnerability Assessment Analyst jobs"
 ]
 
 # Docs: https://www.openwebninja.com/documentation#jsearch
@@ -92,6 +92,7 @@ class JobPuller:
                     {data["job_description"].replace("\n", "<br>")}
                     </div>"""
             })
+        jobs = filter(lambda j: not j["Position"].lower().contains("train"), jobs)
         self.jobs = pd.concat([self.jobs, pd.DataFrame(jobs)], ignore_index=True)
 
     def build_html_report(self):
